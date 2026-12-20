@@ -148,8 +148,9 @@ jobs:
       working-directory: ${{ runner.temp }}/docs
       run: |
         unexpected="$(find . -mindepth 1 -regextype posix-extended ! -type d \
-          ! \( -type f -regex '\./[0-3]/-?[0-9]+/-?[0-9]+_-?[0-9]+\.png' \) \
-          ! \( -type f \( -path ./index.json -o -path ./places.json -o -path ./.nojekyll -o -path ./CNAME \) \))"
+          ! \( -type f -regex '\./((maps/[0-9]+|unmapped)/)?[0-3]/-?[0-9]+/-?[0-9]+_-?[0-9]+\.png' \) \
+          ! \( -type f -regex '\./(maps/[0-9]+|unmapped)/index\.json' \) \
+          ! \( -type f \( -path ./index.json -o -path ./places.json -o -path ./maps.json -o -path ./.nojekyll -o -path ./CNAME \) \))"
         if [ -n "$unexpected" ]; then
           echo "::error::The render has files that aren't tiles or the map's own files"
           echo "$unexpected"

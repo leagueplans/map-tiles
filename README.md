@@ -36,7 +36,7 @@ Merging the pull request publishes the render: the Publish workflow deploys `doc
 
 ## Security
 
-The render runs third-party code on a file from a third party's archive, so the job that runs it can't write to the repository. A second job, which can, checks that the render holds only tiles, `index.json`, `places.json`, `maps.json`, `.nojekyll` and `CNAME`, and under `maps/` and `unmapped/` only tiles and `index.json`, before it opens the pull request. Nothing else can be published under the map's domain this way. Files added to `docs/` by hand aren't checked.
+The render runs third-party code on a file from a third party's archive, so the job that runs it can't write to the repository. A second job, which can, checks that the render holds only tiles, `index.json`, `places.json` and `maps.json`, and under `maps/` and `unmapped/` only tiles and `index.json`, before it opens the pull request. Nothing else can be published under the map's domain this way. Files added to `docs/` by hand aren't checked.
 
 ## Attribution
 

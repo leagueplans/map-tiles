@@ -1,6 +1,6 @@
 # Map tiles for leagueplans
 
-The images behind the map on [leagueplans](https://www.leagueplans.com). GitHub Pages serves this repository's `docs/` folder at `https://map.leagueplans.com/`. The map has a subdomain of its own because the files here come from an automated render of third-party data. Browsers keep each site's stored data to that site, and the app keeps its users' plans in the browser, so a file served from the app's own domain could read or change those plans. Served from a subdomain of its own, it can't.
+The images behind the map on [leagueplans](https://www.leagueplans.com). The [Publish](.github/workflows/publish.yml) workflow deploys this repository's `docs/` folder to GitHub Pages, which serves it at `https://map.leagueplans.com/`. The map has a subdomain of its own because the files here come from an automated render of third-party data. Browsers keep each site's stored data to that site, and the app keeps its users' plans in the browser, so a file served from the app's own domain could read or change those plans. Served from a subdomain of its own, it can't.
 
 The images are rendered from the Old School RuneScape game cache, as archived by [OpenRS2](https://archive.openrs2.org), by the [renderer](https://github.com/leagueplans/leagueplans.github.io/tree/master/maprender) in the leagueplans repository. The renderer reads the cache with RuneLite's [cache library](https://github.com/runelite/runelite/tree/master/cache).
 
@@ -32,7 +32,7 @@ The [Update the map](.github/workflows/update-map.yml) workflow runs every Thurs
 
 Check the render before merging. A version of the cache library that can't fully read a cache can produce a partial set of tiles, and the render's report, in the pull request's description, warns when a render has more than 5% fewer world tiles than are published. The [renderer's README](https://github.com/leagueplans/leagueplans.github.io/blob/master/maprender/README.md#the-cache-library) has advice for this scenario.
 
-Merging the pull request publishes the render. Responses are cached for up to four hours, so changed tiles can take that long to appear.
+Merging the pull request publishes the render: the Publish workflow deploys `docs/` whenever it changes on `main`, and can be run by hand to deploy it again. Responses are cached for up to four hours, so changed tiles can take that long to appear.
 
 ## Security
 

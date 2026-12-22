@@ -2,7 +2,7 @@
 
 The images behind the map on [leagueplans](https://www.leagueplans.com). The [Publish](.github/workflows/publish.yml) workflow deploys this repository's `docs/` folder to GitHub Pages, which serves it at `https://map.leagueplans.com/`. The map has a subdomain of its own because the files here come from an automated render of third-party data. Browsers keep each site's stored data to that site, and the app keeps its users' plans in the browser, so a file served from the app's own domain could read or change those plans. Served from a subdomain of its own, it can't.
 
-The images are rendered from the Old School RuneScape game cache, as archived by [OpenRS2](https://archive.openrs2.org), by the [renderer](https://github.com/leagueplans/leagueplans.github.io/tree/master/maprender) in the leagueplans repository. The renderer reads the cache with RuneLite's [cache library](https://github.com/runelite/runelite/tree/master/cache).
+The images are rendered from the Old School RuneScape game cache, as archived by [OpenRS2](https://archive.openrs2.org), by the [renderer](https://github.com/leagueplans/leagueplans.github.io/tree/main/maprender) in the leagueplans repository. The renderer reads the cache with RuneLite's [cache library](https://github.com/runelite/runelite/tree/master/cache).
 
 ## What's published
 
@@ -28,9 +28,9 @@ A tile's path depends only on its coordinates, so a new render replaces images i
 
 ## Updates
 
-The [Update the map](.github/workflows/update-map.yml) workflow runs every Thursday at 06:00 UTC, which is typically after the game's weekly update, and can be run by hand. It renders the newest cache of the live game in the OpenRS2 archive, with the renderer on the leagueplans repository's `master` branch, and compares the result with `docs/`. If anything changed, it opens a pull request that adds, replaces or deletes only the tiles whose pixels changed, and updates the JSON files. A run that changes nothing opens no pull request.
+The [Update the map](.github/workflows/update-map.yml) workflow runs every Thursday at 06:00 UTC, which is typically after the game's weekly update, and can be run by hand. It renders the newest cache of the live game in the OpenRS2 archive, with the renderer on the leagueplans repository's `main` branch, and compares the result with `docs/`. If anything changed, it opens a pull request that adds, replaces or deletes only the tiles whose pixels changed, and updates the JSON files. A run that changes nothing opens no pull request.
 
-Check the render before merging. A version of the cache library that can't fully read a cache can produce a partial set of tiles, and the render's report, in the pull request's description, warns when a render has more than 5% fewer world tiles than are published. The [renderer's README](https://github.com/leagueplans/leagueplans.github.io/blob/master/maprender/README.md#the-cache-library) has advice for this scenario.
+Check the render before merging. A version of the cache library that can't fully read a cache can produce a partial set of tiles, and the render's report, in the pull request's description, warns when a render has more than 5% fewer world tiles than are published. The [renderer's README](https://github.com/leagueplans/leagueplans.github.io/blob/main/maprender/README.md#the-cache-library) has advice for this scenario.
 
 Merging the pull request publishes the render: the Publish workflow deploys `docs/` whenever it changes on `main`, and can be run by hand to deploy it again. Responses are cached for up to four hours, so changed tiles can take that long to appear.
 

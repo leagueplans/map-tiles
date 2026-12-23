@@ -50,7 +50,7 @@ jobs:
           project
           codec
           common
-          maprender
+          maprenderer
 
     - uses: coursier/cache-action@ee0650f98295f27a505e4bfd284c9bfaa913a465 # v9.0.1
       with:
@@ -71,7 +71,7 @@ jobs:
     - name: Render the map
       working-directory: planner
       run: >-
-        sbt "mapRenderer/run --latest ${{ runner.temp }}/cache
+        sbt "maprenderer/run --latest ${{ runner.temp }}/cache
         ${{ github.workspace }}/map-tiles/docs ${{ runner.temp }}/results"
 
     - name: Check for changes

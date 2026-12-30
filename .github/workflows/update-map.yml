@@ -119,6 +119,42 @@ jobs:
     - name: Summarise the render
       run: cat "$RUNNER_TEMP/results/report.md" >> "$GITHUB_STEP_SUMMARY"
 
+    # The renderer takes the newest cache that it can use, so if the archive stops, every run would
+    # find nothing changed
+    - name: Check that the cache is recent
+      if: steps.changes.outputs.changed != 'true'
+      run: |
+        archived="$(grep -oE 'archived [0-9]{4}-[0-9]{2}-[0-9]{2}' "$RUNNER_TEMP/results/report.md" | head -n 1 | cut -d ' ' -f 2)"
+        if [ -z "$archived" ]; then
+          echo "::error::The report doesn't say when the cache was archived"
+          exit 1
+        fi
+        if [ "$(date -d "$archived" +%s)" -lt "$(date -d '28 days ago' +%s)" ]; then
+          echo "::error::The newest cache that could be used is from $archived"
+          exit 1
+        fi
+
+  # Otherwise an earlier run's pull request would still look ready to merge
+  close:
+    needs: render
+    if: needs.render.outputs.changed != 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+    - name: Close an out-of-date pull request
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        pr="$(gh pr list --head update-map --state open --json number,isCrossRepository \
+          --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')"
+        if [ -n "$pr" ]; then
+          gh pr close "$pr" --delete-branch --comment "The latest render matches what's published, so this is out of date."
+        fi
+
   publish:
     needs: render
     if: needs.render.outputs.changed == 'true'

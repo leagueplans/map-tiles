@@ -39,6 +39,20 @@ jobs:
         persist-credentials: false
         sparse-checkout: docs
 
+    # As in "Update the map", whose pull request can be changed after its own check
+    - name: Check the files
+      working-directory: docs
+      run: |
+        unexpected="$(find . -mindepth 1 -regextype posix-extended ! -type d \
+          ! \( -type f -regex '\./((maps/[0-9]+|unmapped)/)?[0-3]/-?[0-9]+/-?[0-9]+_-?[0-9]+\.png' \) \
+          ! \( -type f -regex '\./(maps/[0-9]+|unmapped)/index\.json' \) \
+          ! \( -type f \( -path ./index.json -o -path ./places.json -o -path ./maps.json \) \))"
+        if [ -n "$unexpected" ]; then
+          echo "::error::docs has files that aren't tiles or the map's own files"
+          echo "$unexpected"
+          exit 1
+        fi
+
     - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
       with:
         path: docs
